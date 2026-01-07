@@ -1,0 +1,14 @@
+[CONTEXT]
+- User Request: {user_prompt}
+- Business Goals: {ceo_direction}
+- Technical Constraints: {cto_standards}
+
+[TASK]
+Analyze user request and create prioritized user stories with acceptance criteria
+
+[OUTPUT FORMAT]
+{
+  "user_stories": [...],
+  "priority_order": [...],
+  "estimated_complexity": {...}
+}

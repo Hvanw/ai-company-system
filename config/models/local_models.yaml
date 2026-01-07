@@ -1,0 +1,61 @@
+# Local model configuration
+local_inference:
+  enabled: true
+  backend: "llama_cpp_server"  # hoặc "llama_cpp_lib"
+  server_url: "http://localhost:8081"
+  
+models:
+  # Model cho các role khác nhau
+  ceo_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.7
+    description: "Strategic thinking model"
+    
+  cto_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.6
+    description: "Technical decision model"
+    
+  po_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.5
+    description: "Product analysis model"
+    
+  sm_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.4
+    description: "Process management model"
+    
+  sa_ai:
+    model_path: "../../models/codellama-13b.gguf"  # Dùng CodeLlama cho architect
+    context_size: 8192
+    temperature: 0.3
+    description: "Architecture design model"
+    
+  dev_ai:
+    model_path: "../../models/codellama-13b.gguf"  # Dùng CodeLlama cho coding
+    context_size: 8192
+    temperature: 0.2
+    description: "Code generation model"
+    
+  qa_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.1
+    description: "Testing & validation model"
+    
+  devops_ai:
+    model_path: "../../models/llama-3-8b.gguf"
+    context_size: 4096
+    temperature: 0.3
+    description: "Deployment model"
+
+# Fallback to cloud API if needed
+cloud_api:
+  enabled: false  # Set true nếu muốn fallback
+  provider: "anthropic"  # hoặc "openai"
+  api_key: "your-api-key"

@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  ai-company-system:
+    build: .
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+    ports:
+      - "8080:8080"
+    environment:
+      - ENV=production
